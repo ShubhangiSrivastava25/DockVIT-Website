@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "prefix": "Dock",
+    "accent": "VIT",
+    "subtitle": "Employee Portal",
+    "pageTitle": "DockVIT — University Computing Resource Portal"
+  },
+  "publicNav": {
+    "links": [
+      { "label": "Home", "hash": "#top", "path": "/" },
+      { "label": "How It Works", "hash": "#how-it-works", "path": "/#how-it-works" },
+      { "label": "Resources", "hash": "#resources", "path": "/#resources" }
+    ],
+    "signInLabel": "Sign In",
+    "openPortalLabel": "Open Portal",
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu"
+  },
+  "publicFooter": {
+    "description": "Institutional portal for requesting containerized computing resources on the university's centralized Ubuntu server.",
+    "platformHeading": "Platform",
+    "platformLinks": [
+      { "label": "How It Works", "hash": "#how-it-works", "path": "/#how-it-works" },
+      { "label": "Computing Resources", "hash": "#resources", "path": "/#resources" },
+      { "label": "Employee Sign In", "to": "/login" }
+    ],
+    "supportHeading": "Support & Contact",
+    "supportDesk": "VIT Infrastructure Support Desk",
+    "supportEmail": "dockvit-support@vit.ac.in",
+    "supportHours": "Central Computing Lab · Mon–Fri, 09:00–17:00",
+    "copyrightTemplate": "© {{year}} DockVIT University Infrastructure Platform. All rights reserved.",
+    "tagline": "Employee Web Portal · Centralized University Computing"
+  },
+  "appShell": {
+    "workspaceLabel": "Workspace",
+    "breadcrumbOrg": "University Computing Infrastructure",
+    "breadcrumbApp": "Employee Portal",
+    "sidebarItems": [
+      { "label": "Dashboard", "to": "/dashboard", "icon": "layout-dashboard", "end": false },
+      { "label": "My Requests", "to": "/requests", "icon": "clipboard-list", "end": true },
+      { "label": "My Container", "to": "/container", "icon": "terminal-square", "end": false }
+    ],
+    "logoutLabel": "Logout",
+    "profileAriaLabel": "Open My Profile",
+    "profileTooltip": "My Profile",
+    "openNavAria": "Open navigation menu",
+    "closeNavAria": "Close navigation menu",
+    "footerLeft": "DockVIT Employee Portal · Institutional Computing Resource Management",
+    "footerRight": "All allocations are reviewed by the platform administrator prior to provisioning.",
+    "loadingMessage": "Loading DockVIT portal..."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "badge": "University Computing Infrastructure",
+    "heading": "Request isolated computing environments for university research.",
+    "description": "DockVIT provides faculty and university employees with a structured workflow to request containerized CPU, RAM, GPU, and storage resources on the centralized Ubuntu server—tracked from submission through approval and SSH access.",
+    "primaryCta": "Request Resources",
+    "secondaryCta": "How It Works",
+    "scopeHeading": "Platform Scope",
+    "scopeItems": [
+      {
+        "term": "Target Environment",
+        "detail": "Centralized Ubuntu server using isolated Docker containers"
+      },
+      {
+        "term": "Authorized Users",
+        "detail": "University employees with verified institutional accounts"
+      },
+      {
+        "term": "Governance",
+        "detail": "Manual review, quota approval, and provisioning by the platform administrator"
+      },
+      {
+        "term": "Access Method",
+        "detail": "SSH connection instructions delivered upon container provisioning"
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "Workflow",
+    "heading": "How It Works",
+    "description": "Every resource allocation follows a transparent, four-stage institutional process.",
+    "stagePrefix": "STAGE",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Sign in",
+        "description": "Authenticate with your institutional Google account and complete your employee profile verification.",
+        "icon": "user-check"
+      },
+      {
+        "number": "02",
+        "title": "Submit resource request",
+        "description": "Describe your research purpose, expected outcome, required software packages, duration, and compute tier.",
+        "icon": "file-text"
+      },
+      {
+        "number": "03",
+        "title": "Wait for professor approval",
+        "description": "The infrastructure administrator reviews your request and determines the approved allocation.",
+        "icon": "clock"
+      },
+      {
+        "number": "04",
+        "title": "Access your environment",
+        "description": "Once provisioned on the centralized Ubuntu server, view container details and SSH instructions in the portal.",
+        "icon": "terminal-square"
+      }
+    ]
+  },
+  "resources": {
+    "eyebrow": "Infrastructure Categories",
+    "heading": "Available Computing Resources",
+    "description": "Employees submit requirements across four resource dimensions. This page outlines available categories only and does not reflect real-time server capacity.",
+    "items": [
+      {
+        "name": "CPU Allocation",
+        "icon": "cpu",
+        "role": "Compute Cores",
+        "description": "Dedicated virtual core quotas assigned per container for data preparation, compilation, and multi-threaded research pipelines.",
+        "policy": "Final core count is determined during administrator review."
+      },
+      {
+        "name": "Memory (RAM)",
+        "icon": "memory-stick",
+        "role": "System & Shared Memory",
+        "description": "Isolated system RAM and shared memory limits configured for reliable dataset loading and model training workloads.",
+        "policy": "Employees specify required RAM; approved quotas may be adjusted."
+      },
+      {
+        "name": "GPU Acceleration",
+        "icon": "gauge",
+        "role": "Performance Tiers",
+        "description": "Request a performance tier—Low, Medium, High, or Very High—based on your workload requirements without selecting specific hardware.",
+        "policy": "Physical GPU assignment is managed exclusively by the administrator."
+      },
+      {
+        "name": "Persistent Storage",
+        "icon": "hard-drive",
+        "role": "Research Workspace",
+        "description": "Container-mounted storage allocations for datasets, checkpoints, experiment logs, and project repositories.",
+        "policy": "Specify total storage required for the duration of your request."
+      }
+    ]
+  },
+  "notice": {
+    "heading": "Important Provisioning Notice",
+    "body": "Submitting a request does not automatically create or reserve a container. Every submission is reviewed and approved by the administrator through a dedicated management application before Docker provisioning begins. Approved allocations may differ from originally requested quantities depending on shared institutional scheduling.",
+    "ctaLabel": "Sign In to Begin"
+  }
+}

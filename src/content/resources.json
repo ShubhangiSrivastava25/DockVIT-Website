@@ -1,0 +1,89 @@
+{
+  "validation": {
+    "employeeIdDigits": 5,
+    "emailDomain": "vit.ac.in",
+    "vitEmailError": "Please enter a valid VIT institutional email address ending with @vit.ac.in.",
+    "minFullNameLength": 3,
+    "minMobileDigits": 10,
+    "maxMobileDigits": 15,
+    "minPasswordLength": 8,
+    "purposeMaxWords": 50,
+    "purposeWarningWords": 45,
+    "minExpectedOutcomeLength": 15,
+    "storageGb": {
+      "min": 10,
+      "max": 5000,
+      "step": 10,
+      "default": "100",
+      "unit": "GB"
+    },
+    "ramGb": {
+      "min": 4,
+      "max": 512,
+      "step": 4,
+      "default": "32",
+      "unit": "GB"
+    },
+    "defaultGpuTier": "Medium",
+    "defaultDurationDays": 30,
+    "messages": {
+      "fullNameRequired": "Full name is required.",
+      "fullNameTooShort": "Enter your full name as listed in institutional records.",
+      "employeeIdRequired": "Employee ID is required and must contain exactly {{digits}} digits.",
+      "employeeIdNonNumeric": "Employee ID must contain numbers only (no letters, spaces, or symbols).",
+      "employeeIdWrongLength": "Employee ID must contain exactly {{digits}} digits (currently {{length}}).",
+      "mobileRequired": "Mobile number is required for provisioning notifications.",
+      "mobileInvalid": "Enter a valid phone number ({{min}}–{{max}} digits).",
+      "departmentRequired": "Please select your Department / School.",
+      "departmentInvalid": "Please select a valid Department / School from the list.",
+      "purposeRequired": "Provide a brief summary of your research purpose.",
+      "purposeExceedsMax": "Purpose of Usage must not exceed {{max}} words (currently {{count}}).",
+      "expectedOutcomeRequired": "Describe the expected outcome or deliverable.",
+      "expectedOutcomeTooShort": "Provide at least a short sentence describing the expected outcome.",
+      "storageRequired": "Enter the required storage in {{unit}}.",
+      "storageOutOfRange": "Storage requirement must be between {{min}} {{unit}} and {{max}} {{unit}}.",
+      "ramRequired": "Enter the required RAM in {{unit}}.",
+      "ramOutOfRange": "RAM requirement must be between {{min}} {{unit}} and {{max}} {{unit}}.",
+      "gpuPerformanceRequired": "Select a GPU performance tier.",
+      "startDateRequired": "Select a start date.",
+      "endDateRequired": "Select an end date.",
+      "endDateBeforeStart": "End date cannot be earlier than the start date."
+    }
+  },
+  "gpuTiers": [
+    {
+      "level": "Low",
+      "summary": "Light acceleration & notebooks",
+      "guidance": "Suitable for data preprocessing, baseline scripts, and small inference tasks."
+    },
+    {
+      "level": "Medium",
+      "summary": "Standard ML experimentation",
+      "guidance": "Suitable for tabular models, modest CNNs, and iterative prototyping."
+    },
+    {
+      "level": "High",
+      "summary": "Deep learning training",
+      "guidance": "Suitable for multi-epoch vision, speech, or transformer fine-tuning workloads."
+    },
+    {
+      "level": "Very High",
+      "summary": "Large-scale model workloads",
+      "guidance": "Suitable for heavy fine-tuning or large-batch training. Requires strong justification."
+    }
+  ],
+  "pythonPackages": {
+    "label": "Python Packages",
+    "countSingular": "package",
+    "countPlural": "packages",
+    "countSuffix": "added",
+    "placeholder": "e.g., numpy",
+    "addButtonLabel": "Add",
+    "helperText": "Enter one package name at a time and press Enter or click Add. Duplicate names are ignored regardless of capitalization. Optional version pins are supported (e.g., torch==2.4.0).",
+    "emptyStateText": "No Python packages added yet (optional).",
+    "emptyError": "Enter a Python package name before adding.",
+    "duplicateErrorTemplate": "\"{{name}}\" has already been added.",
+    "removeAriaTemplate": "Remove {{name}}",
+    "chipsAriaLabel": "Added Python packages"
+  }
+}

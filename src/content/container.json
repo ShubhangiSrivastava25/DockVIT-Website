@@ -1,0 +1,57 @@
+{
+  "eyebrow": "Computing Environment",
+  "title": "My Container",
+  "description": "Read-only details and SSH connection instructions for your provisioned research container.",
+  "selectorLabel": "Provisioned Containers",
+  "emptyState": {
+    "title": "No container provisioned yet",
+    "description": "Your computing environment will appear here once your submitted resource request is approved and provisioned by the platform administrator.",
+    "actionLabel": "View My Requests"
+  },
+  "pendingHostNotice": {
+    "title": "Connection Details Pending:",
+    "body": "Actual server host address and institutional SSH credentials will be provided by the platform administrator."
+  },
+  "identity": {
+    "nameEyebrow": "Container Name",
+    "linkedRequestTemplate": "Linked request {{id}}"
+  },
+  "metrics": {
+    "cpuLabel": "Allocated CPU",
+    "cpuUnit": "vCPUs",
+    "ramLabel": "Allocated RAM",
+    "sharedMemoryLabel": "Shared Memory",
+    "storageLabel": "Storage Quota",
+    "memoryUnit": "GB",
+    "expiresLabel": "Allocation Ends"
+  },
+  "metadata": {
+    "assignedGpuLabel": "Assigned GPU",
+    "baseImageLabel": "Base Environment",
+    "volumeMountLabel": "Volume Mount",
+    "provisionedOnLabel": "Provisioned On",
+    "defaultBaseImage": "Ubuntu Research Container",
+    "gpuAssignedTemplate": "Assigned by administrator (GPU #{{gpuId}})",
+    "gpuAssignedFallback": "Assigned by administrator"
+  },
+  "ssh": {
+    "title": "SSH Connection Instructions",
+    "subtitle": "Use the command format below from an authorized institutional network.",
+    "commandLabel": "SSH Command",
+    "copyButtonLabel": "Copy command",
+    "copiedButtonLabel": "Copied",
+    "copiedAnnouncement": "Copied to clipboard",
+    "hostLabel": "Server Host",
+    "portLabel": "SSH Port",
+    "usernameLabel": "Username",
+    "defaultHostPlaceholder": "<server-host-placeholder>",
+    "defaultPortPlaceholder": "<assigned-port>",
+    "defaultUsernamePlaceholder": "<assigned-username>",
+    "noteConfigured": "Use your institutional SSH credentials supplied by the administrator to connect.",
+    "notePlaceholder": "The server host and institutional SSH credentials will be supplied by the administrator after provisioning."
+  },
+  "lifecyclePolicy": {
+    "title": "Container Lifecycle Management",
+    "body": "Starting, stopping, restarting, resizing, and removing Docker containers are managed solely by the university administrator through the DockVIT desktop application. If you require maintenance, an extension, or quota changes, contact the infrastructure administrator."
+  }
+}

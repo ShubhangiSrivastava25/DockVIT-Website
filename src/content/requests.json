@@ -1,0 +1,229 @@
+{
+  "statuses": {
+    "allValue": "All",
+    "allLabel": "All statuses",
+    "filterOrder": [
+      "All",
+      "Pending Review",
+      "Approved",
+      "Provisioning",
+      "Provisioned",
+      "Rejected",
+      "Cancelled",
+      "Failed"
+    ],
+    "descriptions": {
+      "Pending Review": "Submitted and awaiting evaluation by the infrastructure administrator.",
+      "Approved": "Approved with final resource allocation. Queued for container provisioning.",
+      "Rejected": "Not approved for allocation. Review the administrator remarks for details.",
+      "Cancelled": "This request was cancelled before provisioning.",
+      "Provisioning": "Container environment is currently being prepared by the administrator.",
+      "Provisioned": "Container environment is ready. Connection instructions are available.",
+      "Failed": "Provisioning encountered an error. Contact the infrastructure administrator."
+    }
+  },
+  "myRequests": {
+    "eyebrow": "Request History",
+    "title": "My Requests",
+    "description": "Review all computing resource requests submitted under your employee profile and monitor their approval status.",
+    "newRequestButtonLabel": "New Resource Request",
+    "searchPlaceholder": "Search by request ID, purpose, or GPU tier...",
+    "searchAriaLabel": "Search requests",
+    "statusFilterLabel": "Status",
+    "clearFiltersLabel": "Clear",
+    "countTemplate": "Showing {{filtered}} of {{total}} {{unit}}",
+    "unitSingular": "request",
+    "unitPlural": "requests",
+    "rowHint": "Select a row to view full request details",
+    "summaryPills": [
+      { "key": "total", "label": "All", "status": "All" },
+      { "key": "pending", "label": "Pending", "status": "Pending Review" },
+      { "key": "approved", "label": "Approved", "status": "Approved" },
+      { "key": "provisioned", "label": "Provisioned", "status": "Provisioned" },
+      { "key": "rejected", "label": "Rejected", "status": "Rejected" }
+    ],
+    "emptyNoRequests": {
+      "title": "No requests submitted yet",
+      "description": "Use the New Resource Request button above to submit your first request and track its review status here."
+    },
+    "emptyNoMatches": {
+      "title": "No matching requests",
+      "description": "No requests matched your current search term or status filter.",
+      "resetLabel": "Reset filters"
+    },
+    "columns": {
+      "id": "Request ID",
+      "purpose": "Purpose",
+      "submitted": "Submitted",
+      "ram": "Req. RAM",
+      "storage": "Req. Storage",
+      "gpu": "GPU Tier",
+      "status": "Status",
+      "details": "Details"
+    },
+    "viewLabel": "View"
+  },
+  "newRequest": {
+    "steps": [
+      { "number": 1, "label": "1. Request Details" },
+      { "number": 2, "label": "2. Review & Submit" }
+    ],
+    "formHeader": {
+      "eyebrow": "Step 1 of 2 · Request Details",
+      "title": "New Computing Resource Request",
+      "description": "Specify your research and computing requirements. Your employee profile details will be attached automatically upon submission."
+    },
+    "bannerErrorSingularTemplate": "Please resolve {{count}} highlighted field before proceeding.",
+    "bannerErrorPluralTemplate": "Please resolve {{count}} highlighted fields before proceeding.",
+    "submitErrorFallback": "Unable to submit your resource request.",
+    "sections": {
+      "research": {
+        "eyebrow": "Section 1",
+        "title": "Research Information",
+        "subtitle": "Summarize the academic objective and anticipated deliverables.",
+        "purposeLabel": "Purpose of Usage",
+        "purposePlaceholder": "Concisely describe the research project or experiment requiring computing resources.",
+        "purposeHintTemplate": "Maximum {{max}} words.",
+        "expectedOutcomeLabel": "Expected Outcome",
+        "expectedOutcomePlaceholder": "e.g., Evaluation benchmarks, trained model checkpoints, thesis chapter, or publication draft.",
+        "expectedOutcomeHint": "Specify the concrete outputs expected by the end of the requested period."
+      },
+      "computing": {
+        "eyebrow": "Section 2",
+        "title": "Computing Requirements",
+        "subtitle": "Specify the resources needed for your workload. Actual allocation is decided during administrator review.",
+        "storageLabel": "Storage Required",
+        "storageHintTemplate": "Include datasets, model checkpoints, and logs ({{min}}–{{max}} {{unit}}).",
+        "ramLabel": "RAM Required",
+        "ramHintTemplate": "System memory required for your scripts ({{min}}–{{max}} {{unit}}).",
+        "gpuLabel": "GPU Performance Required",
+        "gpuDescription": "Select a relative performance tier. Physical GPU assignment is handled exclusively by the administrator.",
+        "gpuNotice": "Specific physical GPU devices cannot be requested on this form. CPU cores, shared memory, and final GPU assignments are determined by the professor in the desktop administration application."
+      },
+      "software": {
+        "eyebrow": "Section 3",
+        "title": "Software Requirements",
+        "subtitle": "Add the Python libraries required in your computing environment."
+      },
+      "duration": {
+        "eyebrow": "Section 4",
+        "title": "Usage Duration",
+        "subtitle": "Specify the intended start and end dates for this computing allocation.",
+        "startDateLabel": "From Date",
+        "endDateLabel": "To Date"
+      }
+    },
+    "wordsCounterTemplate": "{{count}} / {{max}} words",
+    "durationPrefix": "Requested duration:",
+    "durationDaySingular": "day",
+    "durationDayPlural": "days",
+    "actions": {
+      "cancelLabel": "Cancel",
+      "reviewLabel": "Review Request",
+      "backToEditLabel": "Back to Edit",
+      "submitLabel": "Submit Request"
+    },
+    "reviewHeader": {
+      "eyebrow": "Step 2 of 2 · Review & Submit",
+      "title": "Review Your Resource Request",
+      "description": "Verify all details below before final submission. Your request will not be created until you click Submit Request."
+    },
+    "reviewSections": {
+      "researchTitle": "Research Information",
+      "purposeLabelTemplate": "Purpose of Usage ({{count}} words)",
+      "expectedOutcomeLabel": "Expected Outcome",
+      "computingTitle": "Computing Requirements & Usage Duration",
+      "storageLabel": "Storage Requirement",
+      "ramLabel": "RAM Requirement",
+      "gpuLabel": "GPU Performance Tier",
+      "startDateLabel": "Starting Date",
+      "endDateLabel": "Ending Date",
+      "durationLabel": "Total Duration",
+      "packagesTitle": "Python Packages",
+      "packagesEmpty": "No Python packages specified.",
+      "employeeTitle": "Associated Employee Profile (Read-Only)",
+      "employeeBadge": "Retrieved automatically from profile",
+      "employeeFields": {
+        "employeeId": "Employee ID",
+        "fullName": "Full Name",
+        "email": "Institutional Email",
+        "mobileNumber": "Mobile Number",
+        "department": "Department / School"
+      }
+    },
+    "confirmation": {
+      "title": "Resource request submitted",
+      "descriptionPrefix": "Your request has been saved with status",
+      "pendingStatusText": "Pending Review",
+      "descriptionSuffix": "and is now visible in your Dashboard and My Requests history. No Docker container has been created automatically.",
+      "requestIdLabel": "Request ID",
+      "windowLabel": "Requested Window",
+      "computeLabel": "Requested Compute",
+      "computeSummaryTemplate": "{{ram}} GB RAM · {{storage}} GB Storage · {{gpu}} GPU tier",
+      "nextStepLabel": "Next Step",
+      "nextStepValue": "Administrator review prior to provisioning",
+      "viewDetailsLabel": "View Request Details",
+      "goToRequestsLabel": "Go to My Requests",
+      "backToDashboardLabel": "Back to Dashboard"
+    }
+  },
+  "details": {
+    "backLinkLabel": "Back to My Requests",
+    "notFoundTitle": "Request not found",
+    "notFoundDescriptionTemplate": "We could not locate a request matching ID \"{{id}}\".",
+    "returnLinkLabel": "Return to My Requests",
+    "viewContainerLabel": "View Provisioned Container",
+    "rejectionBannerTitle": "Administrator Remarks",
+    "failureBannerTitle": "Provisioning Error",
+    "sections": {
+      "requestInfo": {
+        "title": "Request Information",
+        "requestId": "Request ID",
+        "submittedOn": "Submitted On",
+        "lastUpdated": "Last Updated",
+        "usageDuration": "Usage Duration"
+      },
+      "requestedResources": {
+        "eyebrow": "Employee Submission",
+        "title": "Requested Computing Resources",
+        "ram": "Requested RAM",
+        "storage": "Requested Storage",
+        "gpu": "Requested GPU Performance",
+        "cpu": "CPU Cores",
+        "cpuPendingValue": "Assigned by administrator"
+      },
+      "approvedAllocation": {
+        "eyebrow": "Administrator Decision",
+        "title": "Approved Resource Allocation",
+        "cpu": "Approved CPU",
+        "cpuUnit": "vCPUs",
+        "ram": "Approved RAM",
+        "sharedMemory": "Approved Shared Memory",
+        "storage": "Approved Storage",
+        "gpu": "Assigned GPU",
+        "memoryUnit": "GB",
+        "adjustedBadge": "Adjusted",
+        "matchedBadge": "Matched",
+        "storageNotSpecified": "Not specified in allocation",
+        "reviewNotePrefix": "Review note:",
+        "reviewedByTemplate": "Reviewed by {{reviewer}} on {{date}}",
+        "emptyMessage": "No approved allocation has been recorded yet. Once the administrator approves this request, the final CPU, RAM, shared memory, storage, and GPU assignment will appear here separately from your original request."
+      },
+      "researchDetails": {
+        "title": "Research Details",
+        "purpose": "Purpose of Usage",
+        "expectedOutcome": "Expected Outcome",
+        "packages": "Requested Python Packages",
+        "packagesEmpty": "No specific packages listed."
+      },
+      "employeeInfo": {
+        "title": "Employee Information",
+        "employeeId": "Employee ID",
+        "fullName": "Full Name",
+        "email": "Institutional Email",
+        "mobileNumber": "Mobile Number",
+        "department": "Department / School"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "eyebrow": "Employee Workspace",
+  "title": "Dashboard",
+  "description": "Track your computing resource requests, review approved allocations, and check container access instructions.",
+  "newRequestButtonLabel": "New Resource Request",
+  "retryLabel": "Retry",
+  "recentRequestsLimit": 5,
+  "requestOverview": {
+    "heading": "Request Overview",
+    "ariaLabel": "Request summary",
+    "metrics": [
+      {
+        "key": "total",
+        "label": "Total Requests",
+        "description": "All submitted requests",
+        "tone": "default"
+      },
+      {
+        "key": "pending",
+        "label": "Pending Review",
+        "description": "Awaiting admin decision",
+        "tone": "amber"
+      },
+      {
+        "key": "approvedAndActive",
+        "label": "Approved & Active",
+        "description": "Approved or provisioned",
+        "tone": "blue"
+      },
+      {
+        "key": "rejected",
+        "label": "Rejected",
+        "description": "Not approved for allocation",
+        "tone": "rose"
+      }
+    ]
+  },
+  "allocationOverview": {
+    "heading": "Provisioned Compute Summary",
+    "ariaLabel": "Provisioned compute summary",
+    "subtitle": "Aggregated from your active provisioned environments",
+    "metrics": [
+      {
+        "key": "activeContainers",
+        "label": "Active Containers",
+        "unit": ""
+      },
+      {
+        "key": "totalAllocatedCpuCores",
+        "label": "Allocated CPU",
+        "unit": "vCPUs"
+      },
+      {
+        "key": "totalAllocatedRamGb",
+        "label": "Allocated RAM",
+        "unit": "GB"
+      },
+      {
+        "key": "totalAllocatedSharedMemoryGb",
+        "label": "Shared Memory",
+        "unit": "GB"
+      }
+    ]
+  },
+  "recentRequests": {
+    "heading": "Recent Requests",
+    "subtitleAll": "Your most recent computing resource submissions",
+    "subtitleCappedTemplate": "Showing the {{limit}} most recent of {{total}} total submissions",
+    "viewAllLabel": "View All Requests",
+    "emptyTitle": "No resource requests yet",
+    "emptyDescription": "Use the New Resource Request button above to submit your first computing request for administrator review.",
+    "columns": {
+      "id": "Request ID",
+      "purpose": "Project / Purpose",
+      "submitted": "Submitted",
+      "status": "Status",
+      "action": "Action"
+    },
+    "viewDetailsLabel": "View details"
+  },
+  "activeContainer": {
+    "heading": "Active Container",
+    "allocatedCpuLabel": "Allocated CPU",
+    "allocatedRamLabel": "Allocated RAM",
+    "linkedRequestLabel": "Linked Request",
+    "allocationEndsLabel": "Allocation Ends",
+    "cpuUnit": "vCPUs",
+    "memoryUnit": "GB",
+    "openDetailsLabel": "Open container details",
+    "emptyTitle": "No active container",
+    "emptyDescription": "Containers appear here after a request has been approved and provisioned by the platform administrator.",
+    "viewStatusLabel": "View container status",
+    "additionalContainersTemplate": "+{{count}} more container(s) in My Container"
+  }
+}

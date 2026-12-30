@@ -1,0 +1,49 @@
+{
+  "placeholder": "Select your Department / School",
+  "departments": [
+    {
+      "code": "SCOPE",
+      "name": "School of Computer Science and Engineering (SCOPE)"
+    },
+    {
+      "code": "SENSE",
+      "name": "School of Electronics Engineering (SENSE)"
+    },
+    {
+      "code": "SELECT",
+      "name": "School of Electrical Engineering (SELECT)"
+    },
+    {
+      "code": "SMEC",
+      "name": "School of Mechanical Engineering (SMEC)"
+    },
+    {
+      "code": "SCE",
+      "name": "School of Civil Engineering (SCE)"
+    },
+    {
+      "code": "SBST",
+      "name": "School of Bio Sciences and Technology (SBST)"
+    },
+    {
+      "code": "SAS",
+      "name": "School of Advanced Sciences (SAS)"
+    },
+    {
+      "code": "SSL",
+      "name": "School of Social Sciences and Languages (SSL)"
+    },
+    {
+      "code": "VFIT",
+      "name": "VIT Fashion Institute of Technology (VFIT)"
+    },
+    {
+      "code": "VSMART",
+      "name": "VIT School of Media Arts and Technology (VSMART)"
+    },
+    {
+      "code": "VITBS",
+      "name": "VIT Business School (VITBS)"
+    }
+  ]
+}
