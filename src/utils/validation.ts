@@ -13,8 +13,11 @@ function escapeRegex(value: string): string {
 }
 
 const EMPLOYEE_ID_REGEX = new RegExp(`^\\d{${rules.employeeIdDigits}}$`);
+const ALLOWED_EMAIL_DOMAINS_PATTERN = rules.allowedEmailDomains
+  .map(escapeRegex)
+  .join('|');
 const VIT_EMAIL_REGEX = new RegExp(
-  `^([A-Za-z0-9._%+-]+)@${escapeRegex(rules.emailDomain)}$`,
+  `^([A-Za-z0-9._%+-]+)@(${ALLOWED_EMAIL_DOMAINS_PATTERN})$`,
   'i',
 );
 

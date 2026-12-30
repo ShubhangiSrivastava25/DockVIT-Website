@@ -13,6 +13,11 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+.dev.vars*
+
+# Cloudflare
+.wrangler/
+.cloudflare/
 
 # Editor & OS files
 .vscode/*

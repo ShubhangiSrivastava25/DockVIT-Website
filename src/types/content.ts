@@ -206,7 +206,7 @@ export interface NumericRangeRule {
 export interface ResourcesContent {
   validation: {
     employeeIdDigits: number;
-    emailDomain: string;
+    allowedEmailDomains: string[];
     vitEmailError: string;
     minFullNameLength: number;
     minMobileDigits: number;

@@ -117,10 +117,13 @@ export const authService = {
     }
 
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({
-      hd: resourcesContent.validation.emailDomain,
+    const customParameters: Record<string, string> = {
       prompt: 'select_account',
-    });
+    };
+    if (resourcesContent.validation.allowedEmailDomains.length === 1) {
+      customParameters.hd = resourcesContent.validation.allowedEmailDomains[0];
+    }
+    provider.setCustomParameters(customParameters);
 
     let firebaseUser;
     try {

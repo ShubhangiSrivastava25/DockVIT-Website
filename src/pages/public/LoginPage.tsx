@@ -8,7 +8,18 @@ import { usePortal } from '@/hooks';
 import { formatTemplate } from '@/utils/formatters';
 
 const copy = authContent.login;
-const emailDomainLabel = `@${resourcesContent.validation.emailDomain}`;
+const emailDomainLabels = resourcesContent.validation.allowedEmailDomains.map(
+  (domain) => `@${domain}`,
+);
+
+function renderDomainList(className: string): React.ReactNode {
+  return emailDomainLabels.map((label, idx) => (
+    <React.Fragment key={label}>
+      {idx > 0 && (idx === emailDomainLabels.length - 1 ? ' or ' : ', ')}
+      <span className={className}>{label}</span>
+    </React.Fragment>
+  ));
+}
 
 const GoogleIcon: React.FC = () => (
   <svg className="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -109,9 +120,7 @@ export const LoginPage: React.FC = () => {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {copy.descriptionPrefix}{' '}
-                <span className="font-mono text-xs font-medium text-slate-800">
-                  {emailDomainLabel}
-                </span>{' '}
+                {renderDomainList('font-mono text-xs font-medium text-slate-800')}{' '}
                 {copy.descriptionSuffix}
               </p>
             </div>
@@ -143,9 +152,7 @@ export const LoginPage: React.FC = () => {
                   <p className="font-medium text-slate-800">{copy.authorizedBoxTitle}</p>
                   <p>
                     {copy.authorizedBoxBodyPrefix}{' '}
-                    <span className="font-mono font-medium text-slate-800">
-                      {emailDomainLabel}
-                    </span>{' '}
+                    {renderDomainList('font-mono font-medium text-slate-800')}{' '}
                     {copy.authorizedBoxBodySuffix}
                   </p>
                 </div>

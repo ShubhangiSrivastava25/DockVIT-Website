@@ -1,0 +1,21 @@
+{
+  "name": "dockvit",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    },
+    "issues": {
+      "enabled": true
+    }
+  }
+}

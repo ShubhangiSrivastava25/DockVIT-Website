@@ -18,7 +18,9 @@ import type { ValidationErrors } from '@/types';
 
 const copy = authContent.onboarding;
 const maxDigits = resourcesContent.validation.employeeIdDigits;
-const emailDomainLabel = `@${resourcesContent.validation.emailDomain}`;
+const emailDomainLabels = resourcesContent.validation.allowedEmailDomains.map(
+  (domain) => `@${domain}`,
+);
 
 export const OnboardingPage: React.FC = () => {
   const { session, employee, completeOnboarding, signOut } = usePortal();
@@ -100,7 +102,13 @@ export const OnboardingPage: React.FC = () => {
           variant="info"
           message={
             <p>
-              {copy.infoBannerPrefix} <span className="font-mono">{emailDomainLabel}</span>{' '}
+              {copy.infoBannerPrefix}{' '}
+              {emailDomainLabels.map((label, idx) => (
+                <React.Fragment key={label}>
+                  {idx > 0 && (idx === emailDomainLabels.length - 1 ? ' or ' : ', ')}
+                  <span className="font-mono">{label}</span>
+                </React.Fragment>
+              ))}{' '}
               {copy.infoBannerSuffix}
             </p>
           }
