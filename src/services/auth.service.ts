@@ -112,7 +112,7 @@ export const authService = {
   },
 
   async signInWithGoogle(): Promise<Session> {
-    if (!isFirebaseConfigured) {
+    if (!isFirebaseConfigured || !firebaseAuth) {
       throw new Error(fbErrors.notConfigured);
     }
 
@@ -179,7 +179,9 @@ export const authService = {
   },
 
   async signOut(): Promise<void> {
-    await firebaseSignOut(firebaseAuth).catch(() => undefined);
+    if (firebaseAuth) {
+      await firebaseSignOut(firebaseAuth).catch(() => undefined);
+    }
     const { error } = await supabase.auth.signOut();
     if (error) {
       throw new Error(error.message);
