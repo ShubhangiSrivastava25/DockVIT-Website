@@ -1,8 +1,8 @@
 {
   "validation": {
     "employeeIdDigits": 5,
-    "allowedEmailDomains": ["vit.ac.in", "vitstudent.ac.in"],
-    "vitEmailError": "Please enter a valid VIT institutional email address ending with @vit.ac.in or @vitstudent.ac.in.",
+    "emailDomain": "vit.ac.in",
+    "vitEmailError": "Please enter a valid VIT institutional email address ending with @vit.ac.in.",
     "minFullNameLength": 3,
     "minMobileDigits": 10,
     "maxMobileDigits": 15,

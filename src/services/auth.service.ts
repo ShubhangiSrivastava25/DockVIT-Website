@@ -8,10 +8,11 @@ import type { EmailOtpType, Session, User } from '@supabase/supabase-js';
 import { authContent, resourcesContent } from '@/config/content';
 import { firebaseAuth, isFirebaseConfigured } from '@/config/firebase';
 import { supabase } from '@/config/supabase';
-import { isValidVitEmail, VIT_EMAIL_ERROR } from '@/utils/validation';
+import { isValidEmailSyntax, VIT_EMAIL_ERROR } from '@/utils/validation';
 import type { AuthSession } from '@/types';
 
 const fbErrors = authContent.login.firebaseErrors;
+let cachedAllowStudentEmail: boolean | null = null;
 
 function mapProvider(user: User): 'google' | 'email' {
   if (
@@ -111,6 +112,45 @@ export const authService = {
     return () => subscription.unsubscribe();
   },
 
+  async fetchAllowStudentEmail(): Promise<boolean> {
+    try {
+      const { data, error } = await supabase
+        .from('app_settings')
+        .select('allow_student_email')
+        .eq('id', true)
+        .maybeSingle();
+
+      if (error) {
+        cachedAllowStudentEmail = false;
+        return false;
+      }
+
+      const allowed = data?.allow_student_email === true;
+      cachedAllowStudentEmail = allowed;
+      return allowed;
+    } catch {
+      cachedAllowStudentEmail = false;
+      return false;
+    }
+  },
+
+  async isAllowedEmail(email: string): Promise<boolean> {
+    const normalized = email.trim().toLowerCase();
+    if (!normalized || !isValidEmailSyntax(normalized)) {
+      return false;
+    }
+
+    const { data, error } = await supabase.rpc('is_allowed_email', {
+      p_email: normalized,
+    });
+
+    if (error) {
+      throw new Error('Unable to verify institutional email policy. Please try again.');
+    }
+
+    return data === true;
+  },
+
   async signInWithGoogle(): Promise<Session> {
     if (!isFirebaseConfigured || !firebaseAuth) {
       throw new Error(fbErrors.notConfigured);
@@ -120,8 +160,8 @@ export const authService = {
     const customParameters: Record<string, string> = {
       prompt: 'select_account',
     };
-    if (resourcesContent.validation.allowedEmailDomains.length === 1) {
-      customParameters.hd = resourcesContent.validation.allowedEmailDomains[0];
+    if (cachedAllowStudentEmail === false) {
+      customParameters.hd = resourcesContent.validation.emailDomain;
     }
     provider.setCustomParameters(customParameters);
 
@@ -134,7 +174,15 @@ export const authService = {
     }
 
     const email = (firebaseUser.email ?? '').trim().toLowerCase();
-    if (!email || !isValidVitEmail(email)) {
+    let allowed = false;
+    try {
+      allowed = Boolean(email) && (await authService.isAllowedEmail(email));
+    } catch (policyErr) {
+      await firebaseSignOut(firebaseAuth).catch(() => undefined);
+      throw policyErr instanceof Error ? policyErr : new Error(fbErrors.exchangeFailed);
+    }
+
+    if (!allowed) {
       try {
         await deleteUser(firebaseUser);
       } catch {

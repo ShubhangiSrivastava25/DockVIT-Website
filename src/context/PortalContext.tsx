@@ -10,6 +10,7 @@ import React, {
 import type { Session } from '@supabase/supabase-js';
 import { authService, mapSupabaseSession } from '@/services/auth.service';
 import { portalService } from '@/services/portal.service';
+import { VIT_EMAIL_ERROR } from '@/utils/validation';
 import type {
   AuthSession,
   EmployeeProfile,
@@ -46,6 +47,7 @@ interface PortalContextValue {
   container: ProvisionedContainer | null;
   isAuthLoading: boolean;
   isDataLoading: boolean;
+  allowStudentEmail: boolean;
   dataError: string | null;
   signInWithGoogle: () => Promise<{ needsOnboarding: boolean }>;
   signOut: () => Promise<void>;
@@ -77,6 +79,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [containers, setContainers] = useState<ProvisionedContainer[]>([]);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [isDataLoading, setIsDataLoading] = useState(false);
+  const [allowStudentEmail, setAllowStudentEmail] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
 
   const loadedUserIdRef = useRef<string | null>(null);
@@ -98,6 +101,9 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setIsDataLoading(true);
     setDataError(null);
     try {
+      const allowStudent = await authService.fetchAllowStudentEmail();
+      setAllowStudentEmail(allowStudent);
+
       const fallbackName =
         typeof supaSession?.user?.user_metadata?.full_name === 'string'
           ? supaSession.user.user_metadata.full_name
@@ -106,6 +112,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         mapped.userId,
         mapped.userEmail ?? '',
         fallbackName,
+        allowStudent,
       );
       setEmployee(profile);
 
@@ -128,6 +135,10 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   useEffect(() => {
     let active = true;
+
+    void authService.fetchAllowStudentEmail().then((allowed) => {
+      if (active) setAllowStudentEmail(allowed);
+    });
 
     authService
       .getSession()
@@ -185,7 +196,18 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       if (!session.userId) {
         throw new Error('You must be signed in to complete onboarding.');
       }
-      const saved = await portalService.saveEmployeeProfile(session.userId, data);
+      const allowed = await authService.isAllowedEmail(data.email);
+      if (!allowed) {
+        throw new Error(VIT_EMAIL_ERROR);
+      }
+      const allowStudent = await authService.fetchAllowStudentEmail();
+      setAllowStudentEmail(allowStudent);
+
+      const saved = await portalService.saveEmployeeProfile(
+        session.userId,
+        data,
+        allowStudent,
+      );
       setEmployee(saved);
 
       const workspace = await portalService.fetchWorkspaceData(session.userId, saved.department);
@@ -207,7 +229,18 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       if (!session.userId) {
         throw new Error('You must be signed in to update your profile.');
       }
-      const saved = await portalService.saveEmployeeProfile(session.userId, data);
+      const allowed = await authService.isAllowedEmail(data.email);
+      if (!allowed) {
+        throw new Error(VIT_EMAIL_ERROR);
+      }
+      const allowStudent = await authService.fetchAllowStudentEmail();
+      setAllowStudentEmail(allowStudent);
+
+      const saved = await portalService.saveEmployeeProfile(
+        session.userId,
+        data,
+        allowStudent,
+      );
       setEmployee({ ...saved, designation: data.designation?.trim() || employee.designation });
       setRequests((prev) =>
         prev.map((req) => ({
@@ -244,9 +277,13 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setIsDataLoading(true);
     setDataError(null);
     try {
+      const allowStudent = await authService.fetchAllowStudentEmail();
+      setAllowStudentEmail(allowStudent);
       const profile = await portalService.fetchProfile(
         session.userId,
         session.userEmail ?? '',
+        '',
+        allowStudent,
       );
       setEmployee(profile);
       const workspace = await portalService.fetchWorkspaceData(
@@ -273,6 +310,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       container,
       isAuthLoading,
       isDataLoading,
+      allowStudentEmail,
       dataError,
       signInWithGoogle,
       signOut,
@@ -290,6 +328,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       container,
       isAuthLoading,
       isDataLoading,
+      allowStudentEmail,
       dataError,
       signInWithGoogle,
       signOut,

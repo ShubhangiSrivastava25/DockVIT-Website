@@ -13,13 +13,12 @@ function escapeRegex(value: string): string {
 }
 
 const EMPLOYEE_ID_REGEX = new RegExp(`^\\d{${rules.employeeIdDigits}}$`);
-const ALLOWED_EMAIL_DOMAINS_PATTERN = rules.allowedEmailDomains
-  .map(escapeRegex)
-  .join('|');
+const EMAIL_SYNTAX_REGEX = /^([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
 const VIT_EMAIL_REGEX = new RegExp(
-  `^([A-Za-z0-9._%+-]+)@(${ALLOWED_EMAIL_DOMAINS_PATTERN})$`,
+  `^([A-Za-z0-9._%+-]+)@${escapeRegex(rules.emailDomain)}$`,
   'i',
 );
+const VIT_STUDENT_EMAIL_REGEX = /^([A-Za-z0-9._%+-]+)@vitstudent\.ac\.in$/i;
 
 export function countWords(text: string): number {
   const trimmed = text.trim();
@@ -35,19 +34,29 @@ export function isValidEmployeeId(employeeId: string): boolean {
   return EMPLOYEE_ID_REGEX.test(employeeId);
 }
 
-export function isValidVitEmail(email: string): boolean {
+export function isValidEmailSyntax(email: string): boolean {
   const trimmed = email.trim();
   if (!trimmed || /\s/.test(trimmed)) return false;
 
-  const domainMatch = VIT_EMAIL_REGEX.exec(trimmed);
-  if (!domainMatch) return false;
+  const match = EMAIL_SYNTAX_REGEX.exec(trimmed);
+  if (!match) return false;
 
-  const localPart = domainMatch[1];
+  const localPart = match[1];
   if (localPart.startsWith('.') || localPart.endsWith('.') || localPart.includes('..')) {
     return false;
   }
 
   return true;
+}
+
+export function isValidVitEmail(email: string, allowStudentEmail = false): boolean {
+  const trimmed = email.trim();
+  if (!isValidEmailSyntax(trimmed)) return false;
+
+  if (VIT_EMAIL_REGEX.test(trimmed)) return true;
+  if (allowStudentEmail && VIT_STUDENT_EMAIL_REGEX.test(trimmed)) return true;
+
+  return false;
 }
 
 export function isValidMobile(mobile: string): boolean {
@@ -70,8 +79,10 @@ export function hasDuplicatePackage(packages: string[], candidate: string): bool
 
 export function validateEmployeeProfile(
   data: Pick<EmployeeProfile, 'fullName' | 'employeeId' | 'email' | 'mobileNumber' | 'department'>,
+  options?: { allowStudentEmail?: boolean },
 ): ValidationErrors {
   const errors: ValidationErrors = {};
+  const allowStudentEmail = options?.allowStudentEmail ?? false;
 
   if (!data.fullName.trim()) {
     errors.fullName = msg.fullNameRequired;
@@ -92,7 +103,7 @@ export function validateEmployeeProfile(
     });
   }
 
-  if (!data.email.trim() || !isValidVitEmail(data.email)) {
+  if (!data.email.trim() || !isValidVitEmail(data.email, allowStudentEmail)) {
     errors.email = VIT_EMAIL_ERROR;
   }
 

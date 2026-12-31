@@ -84,12 +84,15 @@ interface DbContainerRow {
   updated_at: string;
 }
 
-function isProfileOnboardingComplete(profile: DbProfileRow): boolean {
+function isProfileOnboardingComplete(
+  profile: DbProfileRow,
+  allowStudentEmail = false,
+): boolean {
   return Boolean(
     profile.employee_id &&
       isValidEmployeeId(profile.employee_id) &&
       profile.full_name.trim().length >= resourcesContent.validation.minFullNameLength &&
-      isValidVitEmail(profile.institutional_email) &&
+      isValidVitEmail(profile.institutional_email, allowStudentEmail) &&
       profile.mobile_number &&
       profile.mobile_number.trim().length > 0 &&
       profile.department &&
@@ -97,7 +100,7 @@ function isProfileOnboardingComplete(profile: DbProfileRow): boolean {
   );
 }
 
-function mapProfileRow(row: DbProfileRow): EmployeeProfile {
+function mapProfileRow(row: DbProfileRow, allowStudentEmail = false): EmployeeProfile {
   return {
     id: row.id,
     employeeId: row.employee_id ?? '',
@@ -105,7 +108,7 @@ function mapProfileRow(row: DbProfileRow): EmployeeProfile {
     email: row.institutional_email ?? '',
     mobileNumber: row.mobile_number ?? '',
     department: row.department ?? '',
-    onboardingCompleted: isProfileOnboardingComplete(row),
+    onboardingCompleted: isProfileOnboardingComplete(row, allowStudentEmail),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -224,6 +227,7 @@ export const portalService = {
     userId: string,
     fallbackEmail: string,
     fallbackName = '',
+    allowStudentEmail = false,
   ): Promise<EmployeeProfile> {
     const { data, error } = await supabase
       .from('profiles')
@@ -252,7 +256,7 @@ export const portalService = {
       };
     }
 
-    return mapProfileRow(data as DbProfileRow);
+    return mapProfileRow(data as DbProfileRow, allowStudentEmail);
   },
 
   async saveEmployeeProfile(
@@ -261,6 +265,7 @@ export const portalService = {
       EmployeeProfile,
       'fullName' | 'employeeId' | 'email' | 'mobileNumber' | 'department'
     >,
+    allowStudentEmail = false,
   ): Promise<EmployeeProfile> {
     const payload = {
       id: userId,
@@ -283,7 +288,7 @@ export const portalService = {
       throw mapFriendlyDbError(error, 'saving your employee profile');
     }
 
-    return mapProfileRow(data as DbProfileRow);
+    return mapProfileRow(data as DbProfileRow, allowStudentEmail);
   },
 
   async fetchWorkspaceData(

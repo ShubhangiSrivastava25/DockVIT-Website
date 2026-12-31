@@ -18,12 +18,10 @@ import type { ValidationErrors } from '@/types';
 
 const copy = authContent.onboarding;
 const maxDigits = resourcesContent.validation.employeeIdDigits;
-const emailDomainLabels = resourcesContent.validation.allowedEmailDomains.map(
-  (domain) => `@${domain}`,
-);
+const emailDomainLabel = `@${resourcesContent.validation.emailDomain}`;
 
 export const OnboardingPage: React.FC = () => {
-  const { session, employee, completeOnboarding, signOut } = usePortal();
+  const { session, employee, allowStudentEmail, completeOnboarding, signOut } = usePortal();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -50,7 +48,7 @@ export const OnboardingPage: React.FC = () => {
     e.preventDefault();
     setSubmitError(null);
 
-    const validationErrors = validateEmployeeProfile(form);
+    const validationErrors = validateEmployeeProfile(form, { allowStudentEmail });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
@@ -102,13 +100,7 @@ export const OnboardingPage: React.FC = () => {
           variant="info"
           message={
             <p>
-              {copy.infoBannerPrefix}{' '}
-              {emailDomainLabels.map((label, idx) => (
-                <React.Fragment key={label}>
-                  {idx > 0 && (idx === emailDomainLabels.length - 1 ? ' or ' : ', ')}
-                  <span className="font-mono">{label}</span>
-                </React.Fragment>
-              ))}{' '}
+              {copy.infoBannerPrefix} <span className="font-mono">{emailDomainLabel}</span>{' '}
               {copy.infoBannerSuffix}
             </p>
           }

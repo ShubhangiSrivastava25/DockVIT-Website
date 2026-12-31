@@ -20,7 +20,7 @@ const copy = authContent.profile;
 const maxDigits = resourcesContent.validation.employeeIdDigits;
 
 export const ProfilePage: React.FC = () => {
-  const { session, employee, updateProfile } = usePortal();
+  const { session, employee, allowStudentEmail, updateProfile } = usePortal();
 
   const [isEditing, setIsEditing] = useState(false);
   const [form, setForm] = useState({
@@ -75,7 +75,7 @@ export const ProfilePage: React.FC = () => {
     if (!isEditing) return;
 
     setSubmitError(null);
-    const validationErrors = validateEmployeeProfile(form);
+    const validationErrors = validateEmployeeProfile(form, { allowStudentEmail });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;

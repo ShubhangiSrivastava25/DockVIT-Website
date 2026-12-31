@@ -3,9 +3,9 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { createRemoteJWKSet, jwtVerify } from 'npm:jose@5';
 
 const FIREBASE_PROJECT_ID = Deno.env.get('FIREBASE_PROJECT_ID') ?? 'dockvit';
-const ALLOWED_DOMAINS = ['vit.ac.in', 'vitstudent.ac.in'] as const;
+const ALLOWED_DOMAIN = 'vit.ac.in';
 const VIT_EMAIL_ERROR =
-  'Please enter a valid VIT institutional email address ending with @vit.ac.in or @vitstudent.ac.in.';
+  'Please enter a valid VIT institutional email address ending with @vit.ac.in.';
 
 const FIREBASE_JWKS = createRemoteJWKSet(
   new URL(
@@ -29,20 +29,13 @@ function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   });
 }
 
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+const EMAIL_SYNTAX_REGEX = /^([a-z0-9._%+-]+)@([a-z0-9.-]+\.[a-z]{2,})$/i;
 
-const VIT_EMAIL_REGEX = new RegExp(
-  `^([a-z0-9._%+-]+)@(${ALLOWED_DOMAINS.map(escapeRegex).join('|')})$`,
-  'i',
-);
-
-function isValidVitEmail(email: string): boolean {
+function isValidEmailFormat(email: string): boolean {
   const trimmed = email.trim().toLowerCase();
   if (!trimmed || /\s/.test(trimmed)) return false;
 
-  const match = VIT_EMAIL_REGEX.exec(trimmed);
+  const match = EMAIL_SYNTAX_REGEX.exec(trimmed);
   if (!match) return false;
 
   const localPart = match[1];
@@ -99,9 +92,9 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    if (!isValidVitEmail(email)) {
+    if (!isValidEmailFormat(email)) {
       return jsonResponse(
-        { error: VIT_EMAIL_ERROR, allowedDomains: ALLOWED_DOMAINS },
+        { error: VIT_EMAIL_ERROR, allowedDomain: ALLOWED_DOMAIN },
         403,
       );
     }
@@ -122,6 +115,25 @@ Deno.serve(async (req: Request) => {
       persistSession: false,
     },
   });
+
+  const { data: emailAllowed, error: emailPolicyError } = await admin.rpc(
+    'is_allowed_email',
+    { p_email: email },
+  );
+
+  if (emailPolicyError) {
+    return jsonResponse(
+      { error: 'Unable to verify institutional email policy. Please try again.' },
+      500,
+    );
+  }
+
+  if (emailAllowed !== true) {
+    return jsonResponse(
+      { error: VIT_EMAIL_ERROR, allowedDomain: ALLOWED_DOMAIN },
+      403,
+    );
+  }
 
   // Ensure an email-confirmed auth.users account exists for this VIT institutional address
   const createRes = await admin.auth.admin.createUser({
